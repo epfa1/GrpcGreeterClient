@@ -1,0 +1,59 @@
+﻿syntax = "proto3";
+
+package greet;
+
+option csharp_namespace = "GrpcGreeter";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/wrappers.proto";
+
+// Define the Employee message
+message Employee {
+	int32 id = 1;
+	string first_name = 2;
+	string last_name = 3;
+	string email = 4;
+	string phone_number = 5;
+	google.protobuf.Timestamp hire_date = 6;
+	double salary = 7;
+	bool is_active = 8;
+	repeated Departement departements = 9;
+}
+// Define the Department message
+message Departement {
+	int32 id = 1;
+	string name = 2;
+	string location = 3;
+}
+
+// Define the EmployeeList message (to return a list of employees)
+message EmployeeList {
+	repeated Employee employees = 1;
+}
+
+//----------------------SERVICE/INTERFACE-------------------------------
+
+// Define the EmployeeService
+service EmployeeService {
+	// RPC to get an employee by ID 
+	rpc GetEmployee (Employee) returns (Employee);
+	
+	// RPC to add a new employee
+	rpc AddEmployee (Employee) returns (Employee);
+
+	// RPC to update an existing employee
+	rpc UpdateEmployee (Employee) returns (Employee);
+		
+	// RPC to delete an employee by ID
+	rpc DeleteEmployee (Employee) returns (google.protobuf.Empty);
+	
+	// RPC to get a list of all employees
+	rpc GetEmployeeList (Empty) returns (EmployeeList);
+
+	// RPC to clear the employees list
+	rpc ClearEmployeeList (Empty) returns (google.protobuf.BoolValue);
+}
+	// Define an empty message for RPCs with no input
+	
+	message Empty {}

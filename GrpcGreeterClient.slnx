@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GprcGreeterClientView/GprcGreeterClientView.csproj" Id="9c4d0aa6-b215-4ae8-beeb-5227327d8479" />
+  <Project Path="GrpcGreeterClient/GrpcGreeterClient.csproj" />
+</Solution>
